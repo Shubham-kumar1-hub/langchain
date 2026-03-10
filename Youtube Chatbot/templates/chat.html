@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Chatbot - Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Chat with Video</h1>
+            <p class="subtitle">Video ID: {{ video_id }}</p>
+            <a href="{{ url_for('reset') }}" class="btn btn-secondary">Process New Video</a>
+        </header>
+
+        <main>
+            {% if error %}
+            <div class="error-message">
+                <strong>Error:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="chat-container">
+                <div class="chat-history">
+                    {% if chat_history %}
+                        {% for chat in chat_history %}
+                        <div class="chat-message user-message">
+                            <div class="message-header">
+                                <strong>🧑 You:</strong>
+                            </div>
+                            <div class="message-content">
+                                {{ chat.question }}
+                            </div>
+                        </div>
+
+                        <div class="chat-message bot-message">
+                            <div class="message-header">
+                                <strong>Assistant:</strong>
+                            </div>
+                            <div class="message-content">
+                                {{ chat.answer }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="welcome-message">
+                            <h3>👋 Welcome!</h3>
+                            <p>Ask any question about the video content below.</p>
+                            <p class="tip"><strong>Tips:</strong></p>
+                            <ul>
+                                <li>Ask for summaries: "Can you summarize the video?"</li>
+                                <li>Ask specific questions: "What did they say about AI?"</li>
+                                <li>Request explanations: "Explain the main points discussed"</li>
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="chat-input-container">
+                    <form method="POST" action="{{ url_for('chat') }}" class="chat-form">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                name="question" 
+                                id="question"
+                                placeholder="Ask a question about the video..."
+                                required
+                                autofocus
+                            >
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by LangChain, Google Gemini AI, and FAISS</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Chatbot - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 YouTube Video Chatbot</h1>
+            <p class="subtitle">Ask questions about any YouTube video!</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Enter YouTube Video</h2>
+                <p class="instruction">Enter a YouTube URL or Video ID to start chatting</p>
+                
+                {% if error %}
+                <div class="error-message">
+                    <strong>Error:</strong> {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST" action="/" class="video-form">
+                    <div class="form-group">
+                        <label for="video_url">YouTube URL or Video ID:</label>
+                        <input 
+                            type="text" 
+                            id="video_url" 
+                            name="video_url" 
+                            placeholder="e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ or dQw4w9WgXcQ"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Process Video</button>
+                </form>
+
+                <div class="examples">
+                    <h3>Examples of videos with transcripts:</h3>
+                    <ul>
+                        <li>Full URL: https://www.youtube.com/watch?v=Gfr50f6ZBvo</li>
+                        <li>Short URL: https://youtu.be/Gfr50f6ZBvo</li>
+                        <li>Video ID only: Gfr50f6ZBvo</li>
+                    </ul>
+                    <p class="note"><strong>Note:</strong> The video must have captions/transcripts enabled to work.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>How it works:</h3>
+                <ol>
+                    <li>Enter a YouTube video URL or ID</li>
+                    <li>The system will extract the video transcript</li>
+                    <li>Ask any questions about the video content</li>
+                    <li>Get AI-powered answers based on the transcript</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by LangChain, Google Gemini AI, and FAISS</p>
+        </footer>
+    </div>
+</body>
+</html>
